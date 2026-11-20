@@ -137,8 +137,9 @@ export default function Presence() {
                   alt="Portrait of B. Charan Kumar Reddy"
                   width={1888}
                   height={2250}
+                  // preload: <link rel=preload> in <head>, so the LCP request starts before the body is parsed
+                  preload
                   fetchPriority="high"
-                  loading="eager"
                   sizes="(max-width: 768px) 78vw, 430px"
                   className="h-auto w-full contrast-[1.06] saturate-[0.92]"
                 />

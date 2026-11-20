@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      // Drop Next's built-in legacy polyfills (see loaders/no-polyfills.cjs).
+      "**/build/polyfills/polyfill-module.js": {
+        loaders: ["./loaders/no-polyfills.cjs"],
+        as: "*.js",
+      },
     },
   },
 };
