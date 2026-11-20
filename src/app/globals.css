@@ -1,26 +1,294 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #05070d;
+  --color-ink-2: #0b1120;
+  --color-cyan: #38bdf8;
+  --color-azure: #3b82f6;
+  --color-signal: #34d399;
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-instrument);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --ink: #05070d;
+  --grid-line: rgba(56, 189, 248, 0.04);
+  --glass: rgba(11, 17, 32, 0.74);
+  --edge: rgba(56, 189, 248, 0.18);
+  --edge-strong: rgba(56, 189, 248, 0.52);
+  color-scheme: dark;
+}
+
+/* Body background propagates to the canvas root, so the fixed -z-10 WebGL layer paints above it. */
+body {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(56, 189, 248, 0.09), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #fff;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ---------- Surfaces (components layer, so Tailwind utilities can override) ---------- */
+
+@layer components {
+.glass {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 60px -30px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.3s ease;
+}
+
+.glass-hover:hover,
+.glass-hover:focus-within {
+  border-color: var(--edge-strong);
+}
+
+/* Blueprint "+" crosshairs centred on the four corners of the 1px hairline. */
+.crosshair::after {
+  --hair: rgba(56, 189, 248, 0.6);
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--hair), var(--hair)) 0 4px / 9px 1px,
+    linear-gradient(var(--hair), var(--hair)) 4px 0 / 1px 9px,
+    linear-gradient(var(--hair), var(--hair)) 100% 4px / 9px 1px,
+    linear-gradient(var(--hair), var(--hair)) calc(100% - 4px) 0 / 1px 9px,
+    linear-gradient(var(--hair), var(--hair)) 0 calc(100% - 4px) / 9px 1px,
+    linear-gradient(var(--hair), var(--hair)) 4px 100% / 1px 9px,
+    linear-gradient(var(--hair), var(--hair)) 100% calc(100% - 4px) / 9px 1px,
+    linear-gradient(var(--hair), var(--hair)) calc(100% - 4px) 100% / 1px 9px;
+  background-repeat: no-repeat;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.crosshair:hover::after,
+.crosshair:focus-within::after {
+  opacity: 1;
+}
+
+/* specular top edge */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(56, 189, 248, 0.55), rgba(59, 130, 246, 0) 35%, rgba(59, 130, 246, 0) 65%, rgba(56, 189, 248, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glass-hover:hover::before,
+.glass-hover:focus-within::before {
+  opacity: 1;
+}
+
+/* cursor spotlight (vars set by SpotlightCard) */
+.spotlight {
+  background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.09), transparent 60%);
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 55%, #64748b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-cyan-gradient {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8 40%, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(148 163 184);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--edge);
+  background: rgba(11, 17, 32, 0.6);
+  padding: 0.6rem 1.1rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(226 232 240);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  border-color: var(--edge-strong);
+  background: rgba(56, 189, 248, 0.08);
+  color: #fff;
+  box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.45);
+}
+
+.pill-primary {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(59, 130, 246, 0.12));
+  color: #fff;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  color: rgb(186 199 216);
+}
+}
+
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+/* ---------- Motion primitives ---------- */
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #34d399;
+  animation: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes flow-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+.flow-line {
+  stroke-dasharray: 4 8;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline {
+  animation: scan 6s ease-in-out infinite;
+}
+
+/* Scroll reveal (toggled by <Reveal>; compositor-only properties) */
+.reveal-init {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 28px), 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.reveal-init.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero intro: pure CSS so it starts on the first frame, before any JS. Portrait and name are never
+   hidden (only transformed), keeping them eligible as the LCP element from first paint. */
+@keyframes hero-settle {
+  from { transform: scale(1.06); }
+}
+
+@keyframes hero-rise {
+  from { transform: translate3d(0, 45%, 0); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; transform: translate3d(0, var(--hero-y, 20px), 0); }
+}
+
+.hero-portrait {
+  animation: hero-settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-line {
+  animation: hero-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--hero-d, 0s);
+}
+
+.hero-fade {
+  animation: hero-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--hero-d, 0.5s);
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Dialog ---------- */
+
+dialog.arch-modal::backdrop {
+  background: rgba(2, 4, 10, 0.72);
+  backdrop-filter: blur(6px);
 }

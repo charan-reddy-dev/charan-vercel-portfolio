@@ -1,0 +1,267 @@
+{
+  "profile": {
+    "name": "B. Charan Kumar Reddy",
+    "firstLine": "B. Charan",
+    "secondLine": "Kumar Reddy",
+    "initials": "BCKR",
+    "email": "charan.workmaill@gmail.com",
+    "location": "Bengaluru, India",
+    "coords": "12.97°N · 77.59°E",
+    "availability": "OPEN TO SWE-I / SDE-I / AI-INFRA / DATA ROLES • BENGALURU, IN",
+    "headline": "Student Intern (AI/ML & Data Automation) at General Motors Technical Center India.",
+    "intro": "I build LLM services, streaming data platforms and fault-tolerant distributed systems, and I measure them in hours saved, milliseconds cut and failures survived.",
+    "education": {
+      "degree": "B.Tech in Electronics and Communication Engineering (Data Science)",
+      "school": "SRM Institute of Science and Technology",
+      "graduation": "May 2027",
+      "cgpa": "8.7/10"
+    }
+  },
+  "socials": {
+    "github": "https://github.com/charan-reddy-dev",
+    "linkedin": "https://www.linkedin.com/in/b-charan-kumar-reddy/",
+    "leetcode": "https://leetcode.com/u/charan_red"
+  },
+  "kpis": [
+    { "value": "18h → 5m", "label": "CAD Die-Face Automation per panel", "detail": "~47 hrs/mo saved across 7 engineers @ General Motors" },
+    { "value": "-36%", "label": "LLM Inference Latency", "detail": "2.5s → 1.6s via INT8 quantization & prompt caching" },
+    { "value": "1.62 ms", "label": "p99 Redis Feature Lookup", "detail": "~355k rows/s Great Expectations validation in FeatureHub + DataGuard" },
+    { "value": "2 / 5", "label": "Node Fault Tolerance", "detail": "RaftKV quorum consensus + zero-duplicate CDC replay in LakeFlow" }
+  ],
+  "roles": [
+    {
+      "company": "General Motors Technical Center India",
+      "short": "GM",
+      "title": "Student Intern (AI/ML & Data Automation)",
+      "period": "Jul 2026 – Present",
+      "location": "Bengaluru, India",
+      "bullets": [
+        "Automated Siemens NX CAD die-face creation for hood, fender, roof, and door panels in Python, cutting creation time from 18 hours to 5 minutes per panel.",
+        "Built an automated CAD surface-quality validation and scoring tool adopted by 7 engineers, saving ~47 hours/month of manual review."
+      ],
+      "stack": ["Python", "Siemens NX", "CAD Automation", "Quality Scoring"]
+    },
+    {
+      "company": "IIT Madras (TIQWorld)",
+      "short": "IITM",
+      "title": "Full Stack Developer Intern",
+      "period": "May 2026 – Jun 2026",
+      "location": "Chennai, India",
+      "bullets": [
+        "Designed normalized relational schemas (DDL/SQL) and 10+ REST APIs across Agile Scrum sprints, cutting integration defects by 35%.",
+        "Automated Docker & GitHub Actions CI/CD pipelines, reducing deployment time by 50%."
+      ],
+      "stack": ["SQL", "REST APIs", "Docker", "GitHub Actions", "Agile Scrum"]
+    },
+    {
+      "company": "The Developers Arena",
+      "short": "TDA",
+      "title": "Software Engineer Intern",
+      "period": "Feb 2026 – May 2026",
+      "location": "Hyderabad, India",
+      "bullets": [
+        "Built cron-scheduled Python ETL jobs extracting and transforming Jira/ServiceNow API data, reducing manual effort by 40% across 4 cross-functional teams."
+      ],
+      "stack": ["Python", "ETL", "Cron", "Jira API", "ServiceNow API"]
+    },
+    {
+      "company": "Technex, IIT (BHU) Varanasi",
+      "short": "BHU",
+      "title": "Machine Learning Intern",
+      "period": "Sep 2025 – Dec 2025",
+      "location": "Remote",
+      "bullets": [
+        "Engineered ML feature pipelines across 50,000+ records and tuned PyTorch/scikit-learn models via 5-fold CV, raising F1 by 18% and reaching 88% CV accuracy guarded by regression tests."
+      ],
+      "stack": ["PyTorch", "scikit-learn", "Feature Pipelines", "5-fold CV"]
+    },
+    {
+      "company": "Labmentix",
+      "short": "LBX",
+      "title": "AI & Machine Learning Engineer Intern",
+      "period": "Jul 2025 – Sep 2025",
+      "location": "Remote",
+      "bullets": [
+        "Built an LLM-powered log-analysis diagnostics service (FastAPI) accelerating root-cause triage by 60%.",
+        "Cut LLM inference latency by 36% (2.5s → 1.6s) via INT8 quantization and prompt caching."
+      ],
+      "stack": ["FastAPI", "LLMs", "INT8 Quantization", "Prompt Caching"]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "lakeflow",
+      "title": "LakeFlow",
+      "tagline": "Medallion streaming CDC lakehouse",
+      "description": "Debezium + Kafka + Spark Structured Streaming (5s micro-batches) into Apache Iceberg on MinIO, with idempotent MERGE deduplication, Trino row-for-row reconciliation and Airflow compaction DAGs.",
+      "categories": ["Data & ML", "Distributed Systems / SDE"],
+      "metrics": ["Zero-duplicate fault-injection replay", "5s micro-batches"],
+      "tags": ["Debezium", "Kafka", "Spark Structured Streaming", "Apache Iceberg", "MinIO", "Trino", "Airflow"],
+      "repos": [{ "label": "lakeflow", "url": "https://github.com/Charanloyal/lakeflow" }],
+      "span": 4,
+      "flow": [
+        { "stage": "Capture", "nodes": ["Debezium CDC"] },
+        { "stage": "Stream", "nodes": ["Kafka"] },
+        { "stage": "Process", "nodes": ["Spark Structured Streaming", "5s micro-batches"] },
+        { "stage": "Lakehouse", "nodes": ["Apache Iceberg on MinIO", "Idempotent MERGE"] },
+        { "stage": "Verify", "nodes": ["Trino reconciliation", "Airflow compaction"] }
+      ],
+      "decisions": [
+        "Idempotent MERGE deduplication keeps fault-injection replays at zero duplicates.",
+        "Trino reconciles the lakehouse against the source row-for-row.",
+        "Airflow DAGs run Iceberg compaction."
+      ]
+    },
+    {
+      "slug": "featurehub-dataguard",
+      "title": "FeatureHub + DataGuard",
+      "tagline": "ML feature store & data-quality gates",
+      "description": "Automated data-quality gates across 26 Airflow DAGs using 25 versioned YAML contracts, DDL diffs and Great Expectations; materializes 122 ML features to Parquet & Redis.",
+      "categories": ["Data & ML"],
+      "metrics": ["1.62 ms p99 lookups", "~355k rows/s local validation", "5/5 breaking changes blocked in CI"],
+      "tags": ["Airflow", "Great Expectations", "YAML Contracts", "Redis", "Parquet"],
+      "repos": [{ "label": "featurehub-dataguard", "url": "https://github.com/Charanloyal/featurehub-dataguard" }],
+      "span": 2,
+      "flow": [
+        { "stage": "Contracts", "nodes": ["25 YAML contracts", "DDL diffs"] },
+        { "stage": "Gates", "nodes": ["Great Expectations", "26 Airflow DAGs"] },
+        { "stage": "Features", "nodes": ["122 ML features"] },
+        { "stage": "Serve", "nodes": ["Parquet", "Redis"] }
+      ],
+      "decisions": [
+        "25 versioned YAML contracts and DDL diffs gate schema changes; 5/5 breaking changes were blocked in CI.",
+        "Great Expectations validation runs at ~355k rows/s locally.",
+        "Redis serves the 122 materialized features at 1.62 ms p99; Parquet holds the offline copy."
+      ]
+    },
+    {
+      "slug": "multi-agent-llm",
+      "title": "Multi-Agent LLM Orchestration",
+      "tagline": "Closed-loop Planner–Executor–Verifier–Refiner engine",
+      "description": "A PEVR multi-agent DAG engine with immutable factual-anchor locking, schema validation and multi-provider LLM routing across Gemini, Groq and OpenAI.",
+      "categories": ["AI & Agents"],
+      "metrics": ["Closed-loop PEVR", "Multi-provider routing"],
+      "tags": ["Multi-Agent", "DAG Engine", "Schema Validation", "Gemini", "Groq", "OpenAI"],
+      "repos": [
+        { "label": "Multi-Agent-LLM-Orchestration", "url": "https://github.com/charan-reddy-dev/Multi-Agent-LLM-Orchestration" },
+        { "label": "Agent-Orchestration-System", "url": "https://github.com/charan-reddy-dev/Agent-Orchestration-System-" }
+      ],
+      "span": 3,
+      "flow": [
+        { "stage": "Plan", "nodes": ["Planner"] },
+        { "stage": "Execute", "nodes": ["Executor", "LLM Router"] },
+        { "stage": "Verify", "nodes": ["Verifier", "Schema validation"] },
+        { "stage": "Refine", "nodes": ["Refiner", "Factual anchor lock"] }
+      ],
+      "decisions": [
+        "Planner, Executor, Verifier and Refiner run as a closed loop over a DAG.",
+        "Immutable factual anchors are locked so refinement cannot drift from verified facts.",
+        "Outputs are schema-validated, and calls route across Gemini, Groq and OpenAI."
+      ]
+    },
+    {
+      "slug": "octoscale",
+      "title": "OctoScale URL Shortener",
+      "tagline": "Distributed URL routing service",
+      "description": "Atomic sliding-window rate limiting on Redis ZSETs with Lua, async connection pooling and a reproducible load-testing suite.",
+      "categories": ["Distributed Systems / SDE"],
+      "metrics": ["Atomic sliding-window rate limiting", "Reproducible load tests"],
+      "tags": ["Redis ZSET", "Lua", "Async I/O", "Connection Pooling", "Load Testing"],
+      "repos": [{ "label": "Octoscale-URL-Shortener", "url": "https://github.com/charan-reddy-dev/Octoscale-URL-Shortener" }],
+      "span": 3,
+      "flow": [
+        { "stage": "Request", "nodes": ["Client"] },
+        { "stage": "Guard", "nodes": ["Redis ZSET window", "Lua atomic script"] },
+        { "stage": "Route", "nodes": ["URL routing", "Async connection pool"] },
+        { "stage": "Prove", "nodes": ["Load-testing suite"] }
+      ],
+      "decisions": [
+        "Sliding-window limits live in Redis ZSETs and update atomically through a Lua script.",
+        "Async connection pooling handles the routing path.",
+        "A reproducible load-testing suite ships with the service."
+      ]
+    },
+    {
+      "slug": "raftkv-neuralgateway",
+      "title": "RaftKV & NeuralGateway",
+      "tagline": "Raft consensus KV store + resilient LLM API gateway",
+      "description": "A fault-tolerant Raft key-value store that survives 2-of-5 node failures, paired with an LLM API gateway that handles provider failover and token budgeting.",
+      "categories": ["Distributed Systems / SDE", "AI & Agents"],
+      "metrics": ["Survives 2-of-5 node failures", "Provider failover", "Token budgeting"],
+      "tags": ["Raft", "Consensus", "Key-Value Store", "LLM Gateway"],
+      "repos": [
+        { "label": "RaftKV", "url": "https://github.com/charan-reddy-dev/RaftKV" },
+        { "label": "NeuralGateway", "url": "https://github.com/charan-reddy-dev/NeuralGateway" }
+      ],
+      "span": 2,
+      "flow": [
+        { "stage": "RaftKV", "nodes": ["Leader", "Followers ×4"] },
+        { "stage": "Consensus", "nodes": ["Quorum 3 / 5", "Replicated KV"] },
+        { "stage": "NeuralGateway", "nodes": ["Provider failover", "Token budgeting"] }
+      ],
+      "decisions": [
+        "Raft quorum consensus keeps the store available with 2 of 5 nodes down.",
+        "NeuralGateway fails over between LLM providers.",
+        "Token budgets are enforced at the gateway."
+      ]
+    },
+    {
+      "slug": "smart-loan-recovery",
+      "title": "Smart Loan Recovery & Credit Risk System",
+      "tagline": "Leak-free credit-risk modeling with explainability",
+      "description": "Leak-free PD, LGD and EAD modeling (Expected Loss = PD × LGD × EAD) with calibrated classifiers and SHAP borrower-risk explainability.",
+      "categories": ["Data & ML"],
+      "metrics": ["Expected Loss = PD × LGD × EAD", "SHAP explainability"],
+      "tags": ["Python", "Calibrated Classifiers", "SHAP", "Credit Risk"],
+      "repos": [{ "label": "Smart-Loan-Recovery-System", "url": "https://github.com/charan-reddy-dev/Smart-Loan-Recovery-System-with-Machine-Learning-" }],
+      "span": 4,
+      "flow": [
+        { "stage": "Data", "nodes": ["Leak-free features"] },
+        { "stage": "Models", "nodes": ["PD", "LGD", "EAD"] },
+        { "stage": "Calibrate", "nodes": ["Calibrated classifiers"] },
+        { "stage": "Explain", "nodes": ["Expected Loss", "SHAP"] }
+      ],
+      "decisions": [
+        "Features are built leak-free before PD, LGD and EAD modeling.",
+        "Classifiers are calibrated, and Expected Loss = PD × LGD × EAD.",
+        "SHAP explains each borrower's risk."
+      ]
+    }
+  ],
+  "stack": [
+    { "code": "A1", "title": "Languages", "items": ["Python", "SQL", "TypeScript", "Lua"] },
+    {
+      "code": "A2",
+      "title": "AI / LLM Infra",
+      "items": ["Multi-Agent Orchestration", "LLM Routing (Gemini · Groq · OpenAI)", "INT8 Quantization", "Prompt Caching", "FastAPI", "PyTorch", "scikit-learn", "SHAP"]
+    },
+    {
+      "code": "B1",
+      "title": "Distributed Systems",
+      "items": ["Raft Consensus", "Redis", "Kafka", "Rate Limiting", "Async Connection Pooling", "Load Testing"]
+    },
+    {
+      "code": "B2",
+      "title": "Data Engineering",
+      "items": ["Spark Structured Streaming", "Debezium CDC", "Apache Iceberg", "MinIO", "Trino", "Airflow", "Great Expectations", "Parquet"]
+    },
+    {
+      "code": "C1",
+      "title": "Frontend / 3D & DevOps",
+      "items": ["Next.js", "Tailwind CSS", "Three.js", "GSAP", "Docker", "GitHub Actions", "REST APIs"]
+    },
+    {
+      "code": "C2",
+      "title": "Cloud & Certifications",
+      "items": ["AWS", "Azure", "GCP", "Databricks"],
+      "certs": [
+        "Databricks Certified Data Engineer Associate",
+        "AWS Certified Developer – Associate",
+        "Microsoft Azure Developer Associate (AZ-204)",
+        "Google Cloud Associate Cloud Engineer",
+        "IBM Data Engineering Professional Certificate",
+        "IIT Madras Data Science Certification"
+      ]
+    }
+  ]
+}

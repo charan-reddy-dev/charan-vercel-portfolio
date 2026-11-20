@@ -1,0 +1,59 @@
+# B. Charan Kumar Reddy
+
+> Software engineer building LLM services, streaming data platforms and fault-tolerant distributed systems. Student Intern (AI/ML & Data Automation) at General Motors Technical Center India (Jul 2026 – Present). B.Tech in Electronics and Communication Engineering (Data Science), SRM Institute of Science and Technology, graduating May 2027, CGPA 8.7/10. Based in Bengaluru, India. Open to SWE-I / SDE-I / AI-Infra / Data roles.
+
+## Contact
+
+- Email: charan.workmaill@gmail.com
+- GitHub: https://github.com/charan-reddy-dev
+- LinkedIn: https://www.linkedin.com/in/b-charan-kumar-reddy/
+- LeetCode: https://leetcode.com/u/charan_red
+
+## Highlights
+
+- CAD die-face automation at General Motors: 18 hours → 5 minutes per panel; ~47 hours/month saved across 7 engineers
+- -36% LLM inference latency (2.5s → 1.6s) via INT8 quantization and prompt caching
+- 1.62 ms p99 Redis feature lookups; ~355k rows/s Great Expectations validation (FeatureHub + DataGuard)
+- RaftKV survives 2 of 5 node failures; LakeFlow replays fault injection with zero duplicates
+
+## Experience
+
+- General Motors Technical Center India: Student Intern (AI/ML & Data Automation), Bengaluru, Jul 2026 – Present
+  - Automated Siemens NX CAD die-face creation for hood, fender, roof and door panels in Python, cutting creation time from 18 hours to 5 minutes per panel.
+  - Built an automated CAD surface-quality validation and scoring tool adopted by 7 engineers, saving ~47 hours/month of manual review.
+- IIT Madras (TIQWorld): Full Stack Developer Intern, Chennai, May 2026 – Jun 2026
+  - Designed normalized relational schemas (DDL/SQL) and 10+ REST APIs across Agile Scrum sprints, cutting integration defects by 35%.
+  - Automated Docker & GitHub Actions CI/CD pipelines, reducing deployment time by 50%.
+- The Developers Arena: Software Engineer Intern, Hyderabad, Feb 2026 – May 2026
+  - Built cron-scheduled Python ETL jobs extracting and transforming Jira/ServiceNow API data, reducing manual effort by 40% across 4 cross-functional teams.
+- Technex, IIT (BHU) Varanasi: Machine Learning Intern, Remote, Sep 2025 – Dec 2025
+  - Engineered ML feature pipelines across 50,000+ records and tuned PyTorch/scikit-learn models via 5-fold CV, raising F1 by 18% and reaching 88% CV accuracy guarded by regression tests.
+- Labmentix: AI & Machine Learning Engineer Intern, Remote, Jul 2025 – Sep 2025
+  - Built an LLM-powered log-analysis diagnostics service (FastAPI) accelerating root-cause triage by 60%.
+  - Cut LLM inference latency by 36% (2.5s → 1.6s) via INT8 quantization and prompt caching.
+
+## Projects
+
+- [LakeFlow](https://github.com/Charanloyal/lakeflow): Medallion streaming CDC lakehouse. Debezium + Kafka + Spark Structured Streaming (5s micro-batches) into Apache Iceberg on MinIO with idempotent MERGE deduplication, Trino row-for-row reconciliation, Airflow compaction DAGs and zero-duplicate fault-injection replay.
+- [FeatureHub + DataGuard](https://github.com/Charanloyal/featurehub-dataguard): ML feature store and data-quality gates across 26 Airflow DAGs using 25 versioned YAML contracts, DDL diffs and Great Expectations; materializes 122 ML features to Parquet & Redis (1.62 ms p99 lookups, ~355k rows/s local validation, 5/5 breaking changes blocked in CI).
+- Multi-Agent LLM Orchestration ([Multi-Agent-LLM-Orchestration](https://github.com/charan-reddy-dev/Multi-Agent-LLM-Orchestration), [Agent-Orchestration-System](https://github.com/charan-reddy-dev/Agent-Orchestration-System-)): Closed-loop Planner-Executor-Verifier-Refiner (PEVR) multi-agent DAG engine with immutable factual-anchor locking, schema validation and multi-provider LLM routing (Gemini, Groq, OpenAI).
+- [OctoScale URL Shortener](https://github.com/charan-reddy-dev/Octoscale-URL-Shortener): Distributed URL routing service with atomic sliding-window rate limiting on Redis ZSETs / Lua, async connection pooling and a reproducible load-testing suite.
+- RaftKV & NeuralGateway ([RaftKV](https://github.com/charan-reddy-dev/RaftKV), [NeuralGateway](https://github.com/charan-reddy-dev/NeuralGateway)): Fault-tolerant Raft consensus key-value store surviving 2-of-5 node failures, paired with a resilient LLM API gateway handling provider failover and token budgeting.
+- [Smart Loan Recovery & Credit Risk System](https://github.com/charan-reddy-dev/Smart-Loan-Recovery-System-with-Machine-Learning-): Leak-free credit-risk modeling (PD, LGD, EAD; Expected Loss = PD × LGD × EAD) with calibrated classifiers and SHAP borrower-risk explainability.
+
+## Skills
+
+- Languages: Python, SQL, TypeScript, Lua
+- AI / LLM Infra: multi-agent orchestration, LLM routing (Gemini, Groq, OpenAI), INT8 quantization, prompt caching, FastAPI, PyTorch, scikit-learn, SHAP
+- Distributed Systems: Raft consensus, Redis, Kafka, rate limiting, async connection pooling, load testing
+- Data Engineering: Spark Structured Streaming, Debezium CDC, Apache Iceberg, MinIO, Trino, Airflow, Great Expectations, Parquet
+- Frontend / DevOps: Next.js, Tailwind CSS, Three.js, GSAP, Docker, GitHub Actions, REST APIs
+
+## Certifications
+
+- Databricks Certified Data Engineer Associate
+- AWS Certified Developer – Associate
+- Microsoft Azure Developer Associate (AZ-204)
+- Google Cloud Associate Cloud Engineer
+- IBM Data Engineering Professional Certificate
+- IIT Madras Data Science Certification
