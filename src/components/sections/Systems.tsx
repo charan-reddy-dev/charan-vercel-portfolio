@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Network } from "lucide-react";
-import { categories, projects, type Category, type Project } from "@/lib/data";
+import { ArrowUpRight, ChevronsUpDown, Network } from "lucide-react";
+import { categories, moreRepos, projects, socials, type Category, type Project } from "@/lib/data";
 import SectionHeader from "../SectionHeader";
 import Reveal from "../Reveal";
 import ScrambleText from "../ScrambleText";
@@ -19,9 +19,13 @@ const spanClass: Record<number, string> = {
 
 export default function Systems() {
   const [filter, setFilter] = useState<Category>("All");
+  const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState<Project | null>(null);
 
-  const visible = filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter));
+  const inFilter = filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter));
+  const collapsed = filter === "All" && !showAll;
+  const visible = collapsed ? inFilter.filter((p) => p.featured) : inFilter;
+  const hidden = projects.length - visible.length;
 
   return (
     <section id="projects" aria-label="Systems" className="relative py-24 md:py-32">
@@ -34,27 +38,33 @@ export default function Systems() {
               Systems, <em className="text-cyan-gradient">engineered</em>
             </>
           }
-          kicker="Agents, consensus, feature stores and lakehouses. Open any card to see its architecture and the trade-offs behind it."
+          kicker={`${projects.length} open-source systems across agents, LLM infra, consensus, lakehouses and applied ML. Open any card for its architecture and the trade-offs behind it.`}
         />
 
         <Reveal className="mb-8 flex flex-wrap gap-2" stagger={0.05}>
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={filter === c}
-              onClick={() => setFilter(c)}
-              className={`pill ${filter === c ? "pill-primary" : ""}`}
-            >
-              <ScrambleText text={c} />
-            </button>
-          ))}
+          {categories.map((c) => {
+            const count = c === "All" ? projects.length : projects.filter((p) => p.categories.includes(c)).length;
+            return (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={filter === c}
+                onClick={() => setFilter(c)}
+                className={`pill ${filter === c ? "pill-primary" : ""}`}
+              >
+                <ScrambleText text={c} />
+                <span className="text-slate-500">{count}</span>
+              </button>
+            );
+          })}
         </Reveal>
 
-        {/* keyed by filter so each filter change replays the staggered reveal */}
-        <Reveal as="ul" key={filter} className="grid grid-cols-1 gap-4 md:grid-cols-6" stagger={0.07} y={24}>
-          {visible.map((p) => {
-            const span = filter === "All" ? p.span : visible.length === 1 ? 6 : 3;
+        {/* keyed so each filter / expand change replays the staggered reveal */}
+        <Reveal as="ul" key={`${filter}-${showAll}`} className="grid grid-cols-1 gap-4 md:grid-cols-6" stagger={0.06} y={24}>
+          {visible.map((p, i) => {
+            // Bento spans are authored for the full list; filtered views use an even two-up grid.
+            const odd = visible.length % 2 === 1 && i === visible.length - 1;
+            const span = filter === "All" ? p.span : odd ? 6 : 3;
             const wide = span >= 3;
             return (
               <li key={p.slug} className={spanClass[span]}>
@@ -81,13 +91,15 @@ export default function Systems() {
                     </div>
                   )}
 
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {p.metrics.map((m) => (
-                      <span key={m} className="chip border-cyan/30! text-cyan!">
-                        {m}
-                      </span>
-                    ))}
-                  </div>
+                  {p.metrics.length > 0 && (
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {p.metrics.map((m) => (
+                        <span key={m} className="chip border-cyan/30! text-cyan!">
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
                       <span key={t} className="chip">
@@ -112,6 +124,49 @@ export default function Systems() {
               </li>
             );
           })}
+        </Reveal>
+
+        {filter === "All" && (
+          <div className="mt-6 flex justify-center">
+            <button type="button" className="pill" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+              <ChevronsUpDown size={14} />
+              <ScrambleText text={showAll ? "Show flagship systems" : `Show all ${projects.length} systems (+${hidden})`} />
+            </button>
+          </div>
+        )}
+
+        <Reveal className="mt-16">
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <p className="label">More on GitHub</p>
+            <a href={socials.github} target="_blank" rel="noopener noreferrer" className="label text-cyan/80 transition-colors hover:text-cyan">
+              <ScrambleText text="All repositories" /> ↗
+            </a>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {moreRepos.map((r) => (
+              <li key={r.url}>
+                <a
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass glass-hover crosshair group flex h-full flex-col rounded-2xl p-5"
+                >
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="truncate font-mono text-sm text-white">{r.name}</span>
+                    <ArrowUpRight size={14} className="shrink-0 text-slate-500 transition-colors group-hover:text-cyan" />
+                  </span>
+                  <span className="mt-2 text-sm leading-relaxed text-slate-400">{r.description}</span>
+                  <span className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                    {r.tags.map((t) => (
+                      <span key={t} className="chip">
+                        {t}
+                      </span>
+                    ))}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
 

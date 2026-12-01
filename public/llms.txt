@@ -1,6 +1,6 @@
 # B. Charan Kumar Reddy
 
-> Software engineer building LLM services, streaming data platforms and fault-tolerant distributed systems. Student Intern (AI/ML & Data Automation) at General Motors Technical Center India (Jul 2026 – Present). B.Tech in Electronics and Communication Engineering (Data Science), SRM Institute of Science and Technology, graduating May 2027, CGPA 8.7/10. Based in Bengaluru, India. Open to SWE-I / SDE-I / AI-Infra / Data roles.
+> Software engineer building LLM services, streaming data platforms and distributed systems. Student Intern (AI/ML & Data Automation) at General Motors Technical Center India (Jul 2026 – Present). B.Tech in Electronics and Communication Engineering (Data Science), SRM Institute of Science and Technology, graduating May 2027, CGPA 8.7/10. Based in Bengaluru, India. Open to SWE-I / SDE-I / AI-Infra / Data roles.
 
 ## Contact
 
@@ -13,8 +13,8 @@
 
 - CAD die-face automation at General Motors: 18 hours → 5 minutes per panel; ~47 hours/month saved across 7 engineers
 - -36% LLM inference latency (2.5s → 1.6s) via INT8 quantization and prompt caching
-- 1.62 ms p99 Redis feature lookups; ~355k rows/s Great Expectations validation (FeatureHub + DataGuard)
-- RaftKV survives 2 of 5 node failures; LakeFlow replays fault injection with zero duplicates
+- 1.62 ms p99 Redis feature lookups; ~355k rows/s validation (FeatureHub + DataGuard, local benchmark)
+- RaftKV: a write still commits with 2 of 5 nodes stopped (in-process fault-injection test)
 
 ## Experience
 
@@ -34,20 +34,32 @@
 
 ## Projects
 
-- [LakeFlow](https://github.com/Charanloyal/lakeflow): Medallion streaming CDC lakehouse. Debezium + Kafka + Spark Structured Streaming (5s micro-batches) into Apache Iceberg on MinIO with idempotent MERGE deduplication, Trino row-for-row reconciliation, Airflow compaction DAGs and zero-duplicate fault-injection replay.
-- [FeatureHub + DataGuard](https://github.com/Charanloyal/featurehub-dataguard): ML feature store and data-quality gates across 26 Airflow DAGs using 25 versioned YAML contracts, DDL diffs and Great Expectations; materializes 122 ML features to Parquet & Redis (1.62 ms p99 lookups, ~355k rows/s local validation, 5/5 breaking changes blocked in CI).
-- Multi-Agent LLM Orchestration ([Multi-Agent-LLM-Orchestration](https://github.com/charan-reddy-dev/Multi-Agent-LLM-Orchestration), [Agent-Orchestration-System](https://github.com/charan-reddy-dev/Agent-Orchestration-System-)): Closed-loop Planner-Executor-Verifier-Refiner (PEVR) multi-agent DAG engine with immutable factual-anchor locking, schema validation and multi-provider LLM routing (Gemini, Groq, OpenAI).
-- [OctoScale URL Shortener](https://github.com/charan-reddy-dev/Octoscale-URL-Shortener): Distributed URL routing service with atomic sliding-window rate limiting on Redis ZSETs / Lua, async connection pooling and a reproducible load-testing suite.
-- RaftKV & NeuralGateway ([RaftKV](https://github.com/charan-reddy-dev/RaftKV), [NeuralGateway](https://github.com/charan-reddy-dev/NeuralGateway)): Fault-tolerant Raft consensus key-value store surviving 2-of-5 node failures, paired with a resilient LLM API gateway handling provider failover and token budgeting.
-- [Smart Loan Recovery & Credit Risk System](https://github.com/charan-reddy-dev/Smart-Loan-Recovery-System-with-Machine-Learning-): Leak-free credit-risk modeling (PD, LGD, EAD; Expected Loss = PD × LGD × EAD) with calibrated classifiers and SHAP borrower-risk explainability.
+All repositories: https://github.com/charan-reddy-dev. Numbers are quoted with the qualifiers stated in each README.
+
+- [PEVR Multi-Agent Orchestration](https://github.com/charan-reddy-dev/Multi-Agent-LLM-Orchestration): Planner-Executor-Verifier-Refiner DAG engine; a deterministic verifier checks drafts against immutable rule-extracted facts and a refiner repairs them. Verified pass rate 0.55 → 0.95 and 20/20 injected faults flagged with 0 false flags, measured on an offline deterministic mock (no live-model results yet). Provider fallback chain: Groq → Gemini → OpenAI-compatible.
+- [Agent Orchestration System](https://github.com/charan-reddy-dev/Agent-Orchestration-System-): Human-in-the-loop multi-agent research system (LangGraph, FastAPI, PostgreSQL, React) producing cited reports with version-bound approval gates. Harness validated with deterministic fake agents: citation validity 70/70, human gate bypassed 0/30.
+- [OctoScale URL Shortener](https://github.com/charan-reddy-dev/Octoscale-URL-Shortener): FastAPI + Redis + PostgreSQL URL shortener with an atomic Redis Lua sliding-window rate limiter and batched click analytics. 2,404.8 req/s cached redirects; limiter exact on a 3× burst (600 of 1,800 allowed). Single-laptop benchmark, not a production capacity figure.
+- [FeatureHub + DataGuard](https://github.com/charan-reddy-dev/featurehub-dataguard): Feature store (Parquet offline, Redis online, point-in-time joins) gated by 25 YAML contracts, schema diffs and Great Expectations; 122 feature definitions and 26 pipeline definitions. 1.62 ms p99 Redis lookups and ~355k rows/s validation (synthetic data, single-laptop benchmarks); 5/5 breaking scenarios blocked in an 8-scenario suite.
+- [LakeFlow](https://github.com/charan-reddy-dev/lakeflow): Streaming CDC lakehouse: PostgreSQL → Debezium → Kafka → Spark Structured Streaming (5 s micro-batches) → Apache Iceberg on MinIO, queried via Trino, with LSN-guarded idempotent MERGEs and a zero-duplicate replay test. Single-node demo on synthetic data.
+- [Vehicle Telemetry Anomaly Detection](https://github.com/charan-reddy-dev/Real-Time-Vehicle-Telemetry-Anomaly-Detection-Edge-ML-Optimization): Per-vehicle window models (XGBoost, Random Forest), PySpark micro-batch scoring and ONNX Runtime serving. Window model F1 0.962 / PR-AUC 0.992 and 0.027 ms mean ONNX inference, on synthetic telemetry measured on one x86 laptop.
+- [TicketLens](https://github.com/charan-reddy-dev/ticketlens): ITIL ticket classification comparing TF-IDF + LR, a Keras CNN and DistilBERT + LoRA on one held-out set; FastAPI service with PII scrubbing and a 0.80 confidence gate. Best macro-F1 0.8352 (TF-IDF + LR); 94.8% precision at 66% coverage. Synthetic training data.
+- [Smart Loan Recovery & Credit Risk](https://github.com/charan-reddy-dev/Smart-Loan-Recovery-System-with-Machine-Learning-): Leak-free PD, LGD and EAD models combined into Expected Loss = PD × LGD × EAD, with SHAP drivers. Out-of-time PD ROC-AUC 0.7645; top 5% by EL captures 45% of realised loss. Simulated 52,000-applicant loan book.
+- [NeuralGateway](https://github.com/charan-reddy-dev/neural-gateway): Prototype multi-tenant LLM API gateway: Redis Lua token buckets, similarity cache, latency-weighted provider selection with circuit breakers, Kafka audit and Prometheus metrics. Providers simulated by default.
+- [RaftKV](https://github.com/charan-reddy-dev/raftkv): Experimental from-scratch Raft key-value store (asyncio, gRPC, SQLite). An in-process test shows a write still commits with 2 of 5 nodes stopped; reads are not linearizable.
+- [AgentForge](https://github.com/charan-reddy-dev/agent-forge): Agentic RAG API: Qdrant dense + BM25 retrieval with reciprocal rank fusion, cross-encoder re-ranking and LangGraph reflection loops.
+- [DriveDocs AI](https://github.com/charan-reddy-dev/drivedocs): Multimodal RAG over vehicle manuals (MiniLM + FAISS text, CLIP + FAISS diagrams) with verified page citations and injection/PII guardrails. 78.3% held-out pass rate; 0% attack success on 23 adversarial cases. Synthetic manuals; the public demo makes no LLM call.
+- [PartSense](https://github.com/charan-reddy-dev/partsense): Predictive maintenance on UCI AI4I 2020: XGBoost PR-AUC 0.8882 / ROC-AUC 0.9825, recall 91.2% at a tuned threshold, SHAP, DuckDB warranty KPIs (synthetic warranty tables).
+- [DesignIQ](https://github.com/charan-reddy-dev/DesignIQ-CAD-CAE-design-optimization-with-an-ML-surrogate-and-DFM-checks-): Parametric CAD + FEA (FreeCAD, Gmsh, CalculiX) over 121 Latin Hypercube bracket variants; Gaussian Process stress surrogate R² 0.9938 (5-fold CV); Pareto ranking and 8 DFM rules. Linear-static FEA.
+
+More: [Data-Science-Projects](https://github.com/charan-reddy-dev/Data-Science-Projects), [Multi-agent-llm-code-generator](https://github.com/charan-reddy-dev/Multi-agent-llm-code-generator), [Full-Stack-Integration](https://github.com/charan-reddy-dev/Full-Stack-Integration), [Loan-approval-Apllication](https://github.com/charan-reddy-dev/Loan-approval-Apllication), [Binance-AI-Trading-Bot-](https://github.com/charan-reddy-dev/Binance-AI-Trading-Bot-), [volumeincreases99](https://github.com/charan-reddy-dev/volumeincreases99).
 
 ## Skills
 
 - Languages: Python, SQL, TypeScript, Lua
-- AI / LLM Infra: multi-agent orchestration, LLM routing (Gemini, Groq, OpenAI), INT8 quantization, prompt caching, FastAPI, PyTorch, scikit-learn, SHAP
-- Distributed Systems: Raft consensus, Redis, Kafka, rate limiting, async connection pooling, load testing
-- Data Engineering: Spark Structured Streaming, Debezium CDC, Apache Iceberg, MinIO, Trino, Airflow, Great Expectations, Parquet
-- Frontend / DevOps: Next.js, Tailwind CSS, Three.js, GSAP, Docker, GitHub Actions, REST APIs
+- AI / LLM Infra & ML: LangGraph, LangChain, multi-agent orchestration, RAG (FAISS, Qdrant, BM25), INT8 quantization, prompt caching, PyTorch, XGBoost, LightGBM, DistilBERT + LoRA, ONNX Runtime, SHAP
+- Distributed Systems: Raft consensus, gRPC, asyncio, Redis (Lua), Kafka, PostgreSQL, rate limiting, circuit breakers, Prometheus
+- Data Engineering: Spark Structured Streaming, Debezium CDC, Apache Iceberg, Trino, Airflow, Great Expectations, DuckDB, Parquet
+- Frontend / DevOps: Next.js, React, Tailwind CSS, Three.js, GSAP, Streamlit, FastAPI, Docker, GitHub Actions, Render
 
 ## Certifications
 

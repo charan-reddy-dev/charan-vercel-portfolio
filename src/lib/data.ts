@@ -26,11 +26,18 @@ export type Project = {
   metrics: string[];
   tags: string[];
   repos: { label: string; url: string }[];
-  span: 2 | 3 | 4;
+  /** Shown in the initial "All" view; the rest appear after "Show all". */
+  featured: boolean;
+  span: 2 | 3 | 4 | 6;
   /** Architecture flow: each stage is a column of nodes, rendered left → right. */
   flow: { stage: string; nodes: string[] }[];
   decisions: string[];
+  /** Honesty qualifiers from the repo README (synthetic data, prototype, local benchmark…). */
+  note?: string;
 };
+
+/** Smaller repos listed compactly under the bento grid. */
+export type MoreRepo = { name: string; url: string; description: string; tags: string[] };
 
 export type StackDomain = { code: string; title: string; items: string[]; certs?: string[] };
 
@@ -39,4 +46,5 @@ export const socials = catalogue.socials;
 export const kpis: Kpi[] = catalogue.kpis;
 export const roles: Role[] = catalogue.roles;
 export const projects = catalogue.projects as Project[];
+export const moreRepos: MoreRepo[] = catalogue.moreRepos;
 export const stack: StackDomain[] = catalogue.stack;

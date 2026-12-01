@@ -84,6 +84,11 @@ export default function ArchitectureModal({ project, onClose }: { project: Proje
                 {project.title}
               </h3>
               <p className="mt-2 text-slate-400">{project.tagline}</p>
+              {project.note && (
+                <p className="mt-3 inline-flex rounded-md border border-amber-300/20 bg-amber-300/5 px-2.5 py-1 font-mono text-[11px] text-amber-200/80">
+                  Note: {project.note}
+                </p>
+              )}
             </div>
             <button
               type="button"

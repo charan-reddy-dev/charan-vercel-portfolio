@@ -16,7 +16,7 @@ const instrument = Instrument_Serif({
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], preload: false });
 
 const description =
-  "B. Charan Kumar Reddy: Student Intern (AI/ML & Data Automation) at General Motors Technical Center India and B.Tech ECE (Data Science) student at SRM Institute of Science and Technology. Builds LLM services, streaming data platforms and fault-tolerant distributed systems. Open to SWE-I / SDE-I / AI-Infra / Data roles in Bengaluru.";
+  "B. Charan Kumar Reddy: Student Intern (AI/ML & Data Automation) at General Motors Technical Center India and B.Tech ECE (Data Science) student at SRM Institute of Science and Technology. Builds LLM services, streaming data platforms and distributed systems. Open to SWE-I / SDE-I / AI-Infra / Data roles in Bengaluru.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
